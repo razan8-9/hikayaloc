@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HikayaLoc — Arabic &amp; Hebrew Game Localization for Unity</title>
+<meta name="description" content="Arabic and Hebrew game localization integrated and tested inside your Unity build. RTL layout, Arabic shaping, placeholders, plurals, in-build QA and store pages.">
+<style>
+:root{
+  --bg:#0b0f1a;--bg2:#101728;--card:#151e33;--card2:#1a2540;--line:#273355;
+  --ink:#f2f5ff;--muted:#a9b4d0;--teal:#2dd4bf;--amber:#fbbf24;--rose:#fb7185;
+  --violet:#818cf8;--radius:18px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Hebrew",Arial,sans-serif;
+  line-height:1.65}
+a{color:var(--teal)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,15,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:.2px;color:var(--ink);text-decoration:none}
+.logo .harf{color:var(--amber)}
+.logo small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+nav.links{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem}
+nav.links a{color:var(--muted);text-decoration:none}
+nav.links a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#0ea5a4);color:#04201c}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--teal)}
+.hero{position:relative;overflow:hidden;padding:84px 0 64px;
+  background:
+    radial-gradient(700px 380px at 85% -10%,rgba(45,212,191,.18),transparent 60%),
+    radial-gradient(600px 340px at 5% 10%,rgba(129,140,248,.16),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::after{content:"ح ر ف · ش ح ك · ع ب ر ي";position:absolute;inset-inline-end:-10px;bottom:-28px;
+  font-size:7rem;font-weight:800;color:rgba(255,255,255,.035);white-space:nowrap;pointer-events:none}
+.eyebrow{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:999px;
+  color:var(--teal);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(45,212,191,.07)}
+h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.12;margin:20px 0 16px;max-width:16em}
+h1 .accent{color:var(--teal)} h1 .accent2{color:var(--amber)}
+.lede{font-size:1.18rem;color:var(--muted);max-width:44em;margin:0 0 28px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-note{color:var(--muted);font-size:.92rem;margin-top:16px}
+.lang-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:.95rem}
+.chip b{color:var(--amber)}
+section{padding:68px 0}
+section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.2;margin:0 0 12px}
+.sub{color:var(--muted);max-width:46em;margin:0 0 36px;font-size:1.05rem}
+.grid{display:grid;gap:18px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{margin:0 0 8px;font-size:1.12rem}
+.card p{margin:0;color:var(--muted)}
+.icon{font-size:1.5rem;display:block;margin-bottom:10px}
+/* before / after mockups */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.ba-label{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.ba-label.bad{background:rgba(251,113,133,.14);color:var(--rose);border:1px solid rgba(251,113,133,.4)}
+.ba-label.good{background:rgba(45,212,191,.12);color:var(--teal);border:1px solid rgba(45,212,191,.4)}
+.phone{background:#0e1526;border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.phone .hud{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.phone .title{font-size:1.5rem;font-weight:800;margin:6px 0 18px}
+.menu-btn{display:block;width:100%;text-align:left;margin:10px 0;padding:13px 16px;border-radius:12px;
+  background:var(--card2);border:1px solid var(--line);color:var(--ink);font-size:1.05rem;font-family:inherit}
+.menu-btn.primary{background:linear-gradient(135deg,var(--teal),#0ea5a4);color:#04201c;font-weight:800;border:none}
+.broken .menu-btn{text-align:left;letter-spacing:.35em}
+.broken .title{letter-spacing:.3em}
+.broken .clip{white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:62%}
+.coin{color:var(--amber);font-weight:800}
+[dir="rtl"] .menu-btn{text-align:right}
+.ba ul{color:var(--muted);margin:16px 0 0;padding-inline-start:20px}
+.ba li{margin:6px 0}
+.ba li b{color:var(--ink)}
+code{background:#0e1526;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.9em;color:var(--amber)}
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.price.featured{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 18px 40px rgba(45,212,191,.12)}
+.price .tag{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:#04201c;background:var(--teal);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.price h3{margin:0 0 6px;font-size:1.2rem}
+.amount{font-size:1.9rem;font-weight:800;margin:6px 0 2px}
+.amount span{font-size:.95rem;color:var(--muted);font-weight:600}
+.price ul{color:var(--muted);padding-inline-start:20px;margin:14px 0 20px;flex:1}
+.price li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card2);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td.price-cell{font-weight:800;color:var(--amber);white-space:nowrap}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:38px;height:38px;
+  border-radius:50%;background:linear-gradient(135deg,var(--amber),#f59e0b);color:#2a1a00;font-weight:800;margin-bottom:14px}
+.step h3{margin:0 0 8px;font-size:1.08rem}
+.step p{margin:0;color:var(--muted)}
+/* why / faq / cta */
+.why{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+.why ul{color:var(--muted);padding-inline-start:20px;margin:0}
+.why li{margin:10px 0}.why li b{color:var(--ink)}
+.founder{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.founder .name{font-size:1.3rem;font-weight:800}
+.founder p{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+details p{color:var(--muted);margin:12px 0 4px}
+.cta{background:radial-gradient(600px 300px at 50% -20%,rgba(45,212,191,.22),transparent 65%),var(--card);
+  border:1px solid var(--teal);border-radius:24px;padding:48px 34px;text-align:center}
+.cta p{color:var(--muted);max-width:38em;margin:10px auto 26px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.94rem}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+  .grid-3,.price-grid,.steps{grid-template-columns:1fr 1fr}
+  .ba,.why{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .grid-3,.grid-2,.price-grid,.steps{grid-template-columns:1fr}
+  section{padding:48px 0}.hero{padding:56px 0 44px}
+  th,td{padding:11px 12px}td.price-cell{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Hikaya<span class="harf">Loc</span>
+      <small>Your story, told right-to-left</small></a>
+    <nav class="links" aria-label="Main">
+      <a href="#problem">The problem</a>
+      <a href="#demo">Before / after</a>
+      <a href="#pricing">Packages</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Game localization · Unity · RTL</span>
+      <h1>Your game, in Arabic &amp; Hebrew — <span class="accent">integrated and tested</span> in the build, <span class="accent2">not just translated</span> in a spreadsheet.</h1>
+      <p class="lede">HikayaLoc helps indie and mid-size Unity teams ship Arabic and Hebrew versions that actually read correctly: mirrored RTL layouts, properly shaped Arabic script, placeholders and plurals that survive real gameplay, in-build QA, and store pages that sell the game in the player's own language.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="mailto:razanjb1999@gmail.com?subject=HikayaLoc%20RTL%20audit%20for%20my%20Unity%20game">Book a paid RTL audit — $99–149</a>
+        <a class="btn btn-ghost" href="#demo">See broken vs. fixed ↓</a>
+      </div>
+      <p class="hero-note">Audit fee is credited toward your project if you continue. Founder-led, based in Haifa, working remotely with teams worldwide.</p>
+      <div class="lang-chips" aria-label="Languages">
+        <span class="chip"><b lang="ar" dir="rtl">العربية</b> Arabic — native</span>
+        <span class="chip"><b lang="he" dir="rtl">עברית</b> Hebrew — advanced</span>
+        <span class="chip"><b>EN</b> English — advanced</span>
+        <span class="chip">Unity / C# developer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <h2>Translated text is the easy part. Broken UI is what players see.</h2>
+      <p class="sub">Most Arabic and Hebrew versions don't fail on vocabulary — they fail on engineering. A string file comes back perfect, then the build mangles it. Players notice in the first ten seconds, and so do your reviews.</p>
+      <div class="grid grid-3">
+        <div class="card"><span class="icon" aria-hidden="true">🧩</span>
+          <h3>Disconnected Arabic letters</h3>
+          <p>Arabic is cursive: letters change shape and join. Naive rendering, letter-spacing, or reversing strings for “RTL support” shatters words into isolated glyphs no native reader should have to decode.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🪞</span>
+          <h3>Layouts that never mirrored</h3>
+          <p>Menus still flow left-to-right, back arrows point the wrong way, HUD elements sit on the wrong side, and progress bars fill backwards. RTL is a layout system, not a text alignment.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🔢</span>
+          <h3>Placeholders, numbers &amp; plurals</h3>
+          <p><code>{0} coins</code> breaks when the number jumps to the wrong side of the sentence — and Arabic has six plural categories, not two. “1 coins” is a bug your players will screenshot.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">✂️</span>
+          <h3>Overflow &amp; truncation</h3>
+          <p>Buttons sized for short English labels clip longer Arabic and Hebrew text, dialogue boxes cut lines, and fonts without proper Arabic/Hebrew coverage render tofu boxes.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">❗</span>
+          <h3>Punctuation on the wrong end</h3>
+          <p>Bidirectional text is unforgiving: exclamation marks, colons, percentages and mixed English names land at the wrong end of the line unless bidi isolation is handled deliberately.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🏪</span>
+          <h3>Store pages left in English</h3>
+          <p>The game is localized but the Steam / App Store / Google Play page isn't — so Arabic- and Hebrew-speaking players never find it, or don't trust that it's really for them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="demo" class="alt">
+    <div class="wrap">
+      <h2>Before / after: the same menu, done properly</h2>
+      <p class="sub">A typical main menu after a spreadsheet-only translation (left) versus after HikayaLoc integration and in-build QA (right).</p>
+      <div class="ba">
+        <div>
+          <span class="ba-label bad">✕ Before — translated, not localized</span>
+          <div class="phone broken" aria-label="Mockup of a broken Arabic menu">
+            <div class="hud"><span>← Back</span><span class="coin">🪙 1,250</span></div>
+            <div class="title" lang="ar">م غ ا م ر ة ا ل ن ج و م</div>
+            <button class="menu-btn" lang="ar">ا ل ع ب ا ل آ ن !</button>
+            <button class="menu-btn clip" lang="ar">ا ل إ ع د ا د ا ت ا ل ع ا م ة و ا ل ص و ت</button>
+            <button class="menu-btn" lang="ar">ل د ي ك {0} ع م ل ا ت</button>
+          </div>
+          <ul>
+            <li><b>Disconnected letters</b> — shaping destroyed, word unreadable at a glance.</li>
+            <li><b>Still LTR</b> — back arrow and layout never mirrored for RTL.</li>
+            <li><b>Clipped label</b> and a raw <code>{0}</code> placeholder reaching the player.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="ba-label good">✓ After — integrated &amp; tested in Unity</span>
+          <div class="phone" dir="rtl" lang="ar" aria-label="Mockup of a correctly localized Arabic menu">
+            <div class="hud"><span>رجوع →</span><span class="coin">🪙 ١٬٢٥٠</span></div>
+            <div class="title">مغامرة النجوم</div>
+            <button class="menu-btn primary">العب الآن!</button>
+            <button class="menu-btn">الإعدادات</button>
+            <button class="menu-btn">لديك ٥ عملات ذهبية</button>
+          </div>
+          <ul>
+            <li><b>Correct shaping</b> — letters join as Arabic readers expect.</li>
+            <li><b>Mirrored layout</b> — flow, alignment and the back arrow flip for RTL.</li>
+            <li><b>Real values, right plurals</b> — numbers and grammar verified in gameplay.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:34px;margin-bottom:0">Same care in Hebrew — <span lang="he" dir="rtl"><b>שחק עכשיו</b> · הגדרות · המשך · יש לך 5 מטבעות</span> — with mirrored UI, correct bidi handling for mixed Hebrew/English strings, and fonts that cover the script properly.</p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Packages &amp; pricing</h2>
+      <p class="sub">Transparent starting points for indie budgets. Every project is scoped in writing before work begins — final quote depends on word count, UI complexity, and build access.</p>
+      <div class="price-grid">
+        <div class="price">
+          <h3>RTL Audit</h3>
+          <div class="amount">$99–149 <span>one-time</span></div>
+          <p style="color:var(--muted);margin:0">Find out exactly what's broken before you commit.</p>
+          <ul>
+            <li>Review of your build, string files, or screenshots/video</li>
+            <li>Report: shaping, mirroring, placeholders, plurals, overflow, fonts</li>
+            <li>Prioritized fix list with effort estimates</li>
+            <li><b style="color:var(--ink)">Fee credited toward your project</b> if you continue</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:razanjb1999@gmail.com?subject=HikayaLoc%20RTL%20audit">Request an audit</a>
+        </div>
+        <div class="price featured">
+          <span class="tag">Best start for indies</span>
+          <h3>Starter Pack</h3>
+          <div class="amount">$299–449 <span>per language</span></div>
+          <p style="color:var(--muted);margin:0">A playable, correct Arabic or Hebrew version of your core game.</p>
+          <ul>
+            <li>Core UI, menus, HUD &amp; tutorial strings translated</li>
+            <li>Unity RTL integration: layout mirroring + Arabic shaping</li>
+            <li>Placeholder &amp; plural rules wired and checked</li>
+            <li>In-build QA pass with screenshots</li>
+            <li>Store page copy (short + long description)</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:razanjb1999@gmail.com?subject=HikayaLoc%20Starter%20Pack">Start with a starter pack</a>
+        </div>
+        <div class="price">
+          <h3>Live Game Retainer</h3>
+          <div class="amount">$300–600 <span>/ month</span></div>
+          <p style="color:var(--muted);margin:0">Ongoing Arabic/Hebrew support for updates &amp; events.</p>
+          <ul>
+            <li>New strings for patches, events &amp; DLC</li>
+            <li>Regression LQA on each release candidate</li>
+            <li>Store page &amp; patch-note updates</li>
+            <li>Priority turnaround, agreed monthly capacity</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:razanjb1999@gmail.com?subject=HikayaLoc%20retainer">Discuss a retainer</a>
+        </div>
+      </div>
+
+      <table aria-label="À la carte rates">
+        <thead><tr><th>Service</th><th>Rate</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Translation (EN → Arabic / Hebrew)</td><td class="price-cell">$0.06–0.08 / word</td><td>UI, dialogue, items, store copy. Glossary &amp; style notes included.</td></tr>
+          <tr><td>Unity RTL integration</td><td class="price-cell">$250–500</td><td>Layout mirroring, Arabic shaping, font setup, placeholder/plural handling in your project.</td></tr>
+          <tr><td>Localization QA (LQA)</td><td class="price-cell">$35–50 / hour</td><td>In-build testing with annotated screenshots and a bug list your team can act on.</td></tr>
+          <tr><td>Paid RTL audit</td><td class="price-cell">$99–149</td><td>Credited toward the project if you proceed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">One person who reads the language <em>and</em> opens the Unity project — no hand-offs between a translator who can't see the UI and a developer who can't read the text.</p>
+      <div class="steps">
+        <div class="step"><h3>Audit &amp; scope</h3>
+          <p>Send a build, string export, or gameplay video. You get a written report and a fixed scope/quote — starting with the credited audit if you're unsure.</p></div>
+        <div class="step"><h3>Translate in context</h3>
+          <p>Strings are translated with screenshots, character limits, and a glossary for your game's terms — tone matched to your genre, not word-for-word.</p></div>
+        <div class="step"><h3>Integrate in Unity</h3>
+          <p>RTL layout mirroring, Arabic shaping, fonts, placeholders and plural rules are implemented and verified inside your actual project.</p></div>
+        <div class="step"><h3>QA in the build</h3>
+          <p>Full playthrough of localized screens with annotated screenshots. Fixes are re-tested before hand-off, plus store-page copy ready to publish.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <h2>Why HikayaLoc</h2>
+      <p class="sub">Big agencies sell you 40 languages and a project manager. HikayaLoc sells you the two RTL languages your build is most likely to break — done by someone who can fix the code, not just flag it.</p>
+      <div class="why">
+        <ul>
+          <li><b>Native Arabic, advanced Hebrew &amp; English.</b> One partner covers both RTL languages in your build — and explains every decision in clear English.</li>
+          <li><b>Unity/C# developer, not only a linguist.</b> Layout, shaping, TextMeshPro/font issues and string formatting are fixed in the project, not reported back as “your problem.”</li>
+          <li><b>Tested in-build, always.</b> No delivery is a spreadsheet alone — you see screenshots of your game reading correctly.</li>
+          <li><b>Indie-friendly pricing.</b> A credited audit and a starter pack mean you can validate Arabic/Hebrew demand before funding a full localization.</li>
+          <li><b>Store pages included.</b> Steam, App Store and Google Play copy localized so players can actually find the version you paid for.</li>
+        </ul>
+        <div class="founder">
+          <div class="name">Razan — founder</div>
+          <p>Software developer specializing in Unity game development, based in Haifa. Native Arabic speaker with advanced Hebrew and English.</p>
+          <p lang="ar" dir="rtl" style="text-align:right">أهلاً! أترجم لعبتك وأختبرها داخل Unity حتى تبدو وكأنها صُنعت أصلاً بالعربية.</p>
+          <p lang="he" dir="rtl" style="text-align:right">שלום! אני מתרגמת את המשחק שלכם ובודקת אותו בתוך Unity, כדי שייראה כאילו נוצר בעברית מלכתחילה.</p>
+          <p><a href="https://razan8-9.github.io/razan-portfolio/">See Razan's development portfolio →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <p class="sub">Anything else? Email <a href="mailto:razanjb1999@gmail.com">razanjb1999@gmail.com</a> — you'll get a straight answer, including “you don't need me yet” if that's the truth.</p>
+
+      <details><summary>We already have Arabic translations. Can you just fix the UI?</summary>
+        <p>Yes — that's exactly what the RTL audit and Unity RTL integration are for. Your existing strings are reviewed for shaping, mirroring, placeholder and plural problems, then fixed and re-tested in the build.</p></details>
+
+      <details><summary>Which Arabic do you translate into?</summary>
+        <p>Modern Standard Arabic (MSA) by default — understood across the Arabic-speaking world and standard for games and store pages. If your audience or tone calls for a regional flavor, we agree that in the glossary/style notes before translation starts.</p></details>
+
+      <details><summary>Do you need access to our Unity project?</summary>
+        <p>For integration and in-build QA, yes — a repo invite or a project copy under NDA. For translation-only or audit work, a string export (CSV/JSON/XLSX), screenshots, or a gameplay video is enough to start.</p></details>
+
+      <details><summary>What about Hebrew — is it just “Arabic without shaping”?</summary>
+        <p>No. Hebrew doesn't join letters, but it shares the RTL mirroring, bidi punctuation, placeholder-order and overflow problems — plus its own plural and gender-agreement rules. Both languages are integrated and QA'd with the same rigor.</p></details>
+
+      <details><summary>How long does a starter pack take?</summary>
+        <p>Typically 1–3 weeks depending on string count and how quickly build access and feedback loops move. You get a written schedule with the quote, before any payment beyond the audit.</p></details>
+
+      <details><summary>Can you localize our store page only?</summary>
+        <p>Yes. Store copy is included in the starter pack and available on its own at the per-word rate — a low-cost way to test Arabic/Hebrew demand before localizing the full game.</p></details>
+
+      <details><summary>How do payment and contracts work?</summary>
+        <p>Written scope and quote first; audit paid upfront and credited toward the project. Larger projects are split into milestones. NDAs are welcome — your unreleased build stays confidential.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ship Arabic &amp; Hebrew that reads like it was made that way.</h2>
+        <p>Send your game's store link, a build, or even just screenshots. You'll get an honest assessment and, if it makes sense, a scoped quote — starting with a $99–149 audit that's credited toward the work.</p>
+        <a class="btn btn-primary" href="mailto:razanjb1999@gmail.com?subject=HikayaLoc%20—%20Arabic%2FHebrew%20localization%20for%20my%20game&amp;body=Hi%20Razan%2C%0A%0AMy%20game%3A%20%0APlatform%20%2F%20store%20link%3A%20%0ALanguages%20needed%3A%20Arabic%20%2F%20Hebrew%20%2F%20both%0AApprox.%20word%20count%20(if%20known)%3A%20%0A%0AThanks!">Email razanjb1999@gmail.com</a>
+        <p style="margin-top:20px;font-size:.95rem"><span lang="ar" dir="rtl">جاهزين؟</span> · <span lang="he" dir="rtl">מוכנים?</span> · Ready when you are.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">HikayaLoc</b> — Arabic &amp; Hebrew game localization for Unity · Haifa, working worldwide</span>
+    <span><a href="mailto:razanjb1999@gmail.com">razanjb1999@gmail.com</a> · <a href="https://razan8-9.github.io/razan-portfolio/">Developer portfolio</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
